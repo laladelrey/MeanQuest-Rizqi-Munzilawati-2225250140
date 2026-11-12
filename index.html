@@ -3,265 +3,643 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MeanQuest</title>
+  <meta name="theme-color" content="#243b53">
+  <meta name="description" content="MeanQuest adalah media pembelajaran statistika untuk memahami mean atau rata-rata melalui materi, contoh, dan latihan interaktif.">
+  <title>MeanQuest | Petualangan Belajar Mean</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header>
-    <div class="header-dekorasi">
-  <span>📚</span>
-  <span>✨</span>
-  <span>🧮</span>
-  <span>⭐</span>
-  <span>✏️</span>
-</div>
-   <h1>MeanQuest</h1>
-   <p>Petualangan Seru Belajar Statistika dan Mean!</p>
-    <p>Belajar Statistika jadi lebih mudah dan menyenangkan!</p>
-  </header>
-
-  <nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#materi">Materi</a>
-    <a href="#contoh">Contoh</a>
-    <a href="#latihan">Latihan</a>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#beranda" class="logo">📊 Mean<span>Quest</span></a>
+    <ul class="nav-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#materi">Materi</a></li>
+      <li><a href="#contoh">Contoh Soal</a></li>
+      <li><a href="#latihan">Latihan</a></li>
+      <li><a href="#rangkuman">Rangkuman</a></li>
+    </ul>
   </nav>
 
   <main>
-    <div class="menu-utama">
-  <div class="menu-card">
-    <div class="menu-icon">📚</div>
-    <h3>Materi Mean</h3>
-    <p>Pelajari pengertian, rumus, dan cara menghitung mean.</p>
-  </div>
 
-  <div class="menu-card">
-    <div class="menu-icon">✏️</div>
-    <h3>Contoh Soal</h3>
-    <p>Pahami langkah penyelesaian soal mean secara bertahap.</p>
-  </div>
+    <!-- BERANDA -->
+    <header class="hero" id="beranda">
+      <div class="hero-content">
+        <span class="eyebrow">STATISTICS LEARNING ADVENTURE</span>
+        <h1>Belajar Mean,<br><span>Jadi Lebih Mudah!</span></h1>
+        <p class="hero-description">
+          Selamat datang di MeanQuest! Pelajari konsep mean atau rata-rata
+          melalui materi yang lengkap, contoh penyelesaian, latihan interaktif,
+          dan tantangan matematika yang menarik.
+        </p>
+        <div class="hero-buttons">
+          <a href="#materi" class="btn btn-primary">Mulai Belajar</a>
+          <a href="#latihan" class="btn btn-secondary">Kerjakan Latihan</a>
+        </div>
+      </div>
 
-  <div class="menu-card">
-    <div class="menu-icon">🏆</div>
-    <h3>Latihan Soal</h3>
-    <p>Uji kemampuanmu melalui lima soal interaktif.</p>
-  </div>
-</div>
-    <section id="beranda">
-        <div class="kartu-sambutan">
-  <div class="ikon-sambutan">🚀</div>
-  <h2>Selamat Datang di MeanQuest!</h2>
-  <p>
-    Siap memulai petualangan matematika?
-    Yuk, pelajari konsep mean atau rata-rata
-    dengan cara yang menyenangkan dan mudah dipahami!
-  </p>
-  <div class="dekorasi-sambutan">
-    ⭐ Belajar · 🧠 Pahami · 🏆 Berlatih
-  </div>
-</div>
-        <div class="hiasan-matematika">
-  <span>＋</span>
-  <span>÷</span>
-  <span>×</span>
-  <span>＝</span>
-  <span>π</span>
-  <span>∑</span>
-</div>
-      <h2>Selamat Datang!</h2>
-      <p>Yuk, belajar mean atau rata-rata bersama aplikasi Belajar Mean.</p>
-      <p>Pelajari pengertian, rumus, contoh soal, dan latihan secara bertahap.</p>
+      <div class="hero-visual">
+        <div class="mean-card">
+          <div class="mean-card-top">
+            <span>MEAN OF THE DAY</span>
+            <span>★</span>
+          </div>
+          <div class="mean-symbol">x̄</div>
+          <div class="mean-result">80</div>
+          <div class="mean-equation">400 ÷ 5 = 80</div>
+          <p style="text-align:center; margin-top:20px;">
+            Understand the Data, Discover the Meaning!
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- PENGANTAR -->
+    <section class="section">
+      <div class="welcome-card">
+        <h2>Halo, Math Explorer! 👋</h2>
+        <p>
+          Pernahkah kamu menghitung rata-rata nilai ujian, pengeluaran harian,
+          atau tinggi badan? Semua itu berkaitan dengan mean. Melalui MeanQuest,
+          kamu akan mempelajari bagaimana mean digunakan untuk memahami dan
+          menganalisis sekumpulan data.
+        </p>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <h3>Perjalanan Belajarmu</h3>
+          <span>4 Tahap Pembelajaran</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step active">
+            <div class="step-circle">1</div>
+            <p>Kenali</p>
+          </div>
+          <div class="progress-step">
+            <div class="step-circle">2</div>
+            <p>Pahami</p>
+          </div>
+          <div class="progress-step">
+            <div class="step-circle">3</div>
+            <p>Berlatih</p>
+          </div>
+          <div class="progress-step">
+            <div class="step-circle">4</div>
+            <p>Kuasai</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-   <section id="materi">
-  <h2>Materi Pembelajaran: Mean (Rata-Rata)</h2>
+    <!-- TUJUAN PEMBELAJARAN -->
+    <section class="section">
+      <div class="section-heading">
+        <span class="label">LEARNING OBJECTIVES</span>
+        <h2>Tujuan Pembelajaran</h2>
+        <p>Setelah mempelajari materi ini, kamu diharapkan mampu:</p>
+      </div>
 
-  <h3>1. Mengenal Statistika</h3>
-  <p>Statistika merupakan ilmu yang mempelajari cara mengumpulkan, mengolah, menyajikan, menganalisis, dan menarik kesimpulan dari suatu data. Dalam kehidupan sehari-hari, statistika dapat digunakan untuk memahami informasi, seperti nilai ulangan, tinggi badan, jumlah pengunjung, dan hasil penjualan.</p>
+      <div class="quick-menu">
+        <article class="quick-card">
+          <div class="quick-icon">📖</div>
+          <h3>Memahami Konsep</h3>
+          <p>Menjelaskan pengertian dan kegunaan mean dalam statistika.</p>
+        </article>
+        <article class="quick-card">
+          <div class="quick-icon">🧮</div>
+          <h3>Menghitung Mean</h3>
+          <p>Menggunakan rumus mean untuk menyelesaikan perhitungan data.</p>
+        </article>
+        <article class="quick-card">
+          <div class="quick-icon">🎯</div>
+          <h3>Menganalisis Data</h3>
+          <p>Menerapkan konsep mean dalam permasalahan sehari-hari.</p>
+        </article>
+      </div>
+    </section>
 
-  <h3>2. Pengertian Mean</h3>
-  <p>Mean atau rata-rata adalah salah satu ukuran pemusatan data yang menunjukkan nilai rata-rata dari sekumpulan data. Mean diperoleh dengan menjumlahkan seluruh nilai data, kemudian membaginya dengan banyaknya data.</p>
+    <!-- MATERI -->
+    <section class="section" id="materi">
+      <div class="section-heading">
+        <span class="label">LEARNING CORNER</span>
+        <h2>Mengenal Mean dalam Statistika</h2>
+        <p>Pelajari konsep mean secara bertahap sebelum mengerjakan soal.</p>
+      </div>
 
-  <p>Mean membantu kita mengetahui gambaran umum suatu kelompok data. Misalnya, rata-rata nilai ulangan dapat digunakan untuk mengetahui gambaran hasil belajar suatu kelompok siswa.</p>
+      <div class="material-grid">
 
-  <h3>3. Tujuan Mempelajari Mean</h3>
-  <ul>
-    <li>Mengetahui nilai rata-rata dari sekumpulan data.</li>
-    <li>Meringkas sekumpulan data menjadi satu nilai yang mewakili.</li>
-    <li>Membantu membandingkan dua kelompok data.</li>
-    <li>Melatih kemampuan menghitung dan menganalisis data.</li>
-    <li>Menerapkan konsep matematika dalam kehidupan sehari-hari.</li>
-  </ul>
+        <article class="material-card">
+          <h3>1. Pengertian Mean</h3>
+          <p>
+            Mean adalah salah satu ukuran pemusatan data dalam statistika.
+            Mean disebut juga rata-rata hitung, yaitu hasil pembagian antara
+            jumlah seluruh nilai data dengan banyaknya data.
+          </p>
+          <p>
+            Mean memberikan gambaran mengenai nilai pusat suatu kumpulan data.
+            Misalnya, rata-rata nilai ujian dapat digunakan untuk mengetahui
+            gambaran umum hasil belajar suatu kelompok.
+          </p>
+        </article>
 
-  <h3>4. Rumus Mean</h3>
-  <p>Untuk menghitung mean, kita menggunakan rumus berikut:</p>
+        <article class="material-card">
+          <h3>2. Tujuan Penggunaan Mean</h3>
+          <p>Mean digunakan untuk membantu kita:</p>
+          <ul>
+            <li>Mengetahui nilai rata-rata suatu kelompok data.</li>
+            <li>Merangkum sekumpulan data menjadi satu nilai.</li>
+            <li>Membandingkan rata-rata dari dua kelompok data.</li>
+            <li>Melihat gambaran umum suatu kumpulan data.</li>
+            <li>Mendukung pengambilan keputusan berdasarkan data.</li>
+          </ul>
+        </article>
 
-  <div class="rumus">
-    Mean = Jumlah seluruh nilai data ÷ Banyaknya data
-  </div>
+        <article class="material-card full">
+          <h3>3. Rumus Mean Data Tunggal</h3>
+          <p>
+            Untuk menghitung mean dari data tunggal, jumlahkan seluruh nilai
+            data, kemudian bagi dengan banyaknya data.
+          </p>
+          <div class="formula-card">
+            <div class="formula">x̄ = Σx / n</div>
+            <p>
+              Keterangan:<br>
+              <strong>x̄</strong> = Mean atau rata-rata<br>
+              <strong>Σx</strong> = Jumlah seluruh nilai data<br>
+              <strong>n</strong> = Banyaknya data
+            </p>
+          </div>
+          <p>
+            Rumus tersebut menunjukkan bahwa setiap nilai data ikut
+            diperhitungkan dalam menentukan rata-rata.
+          </p>
+        </article>
 
-  <p>Keterangan:</p>
-  <ul>
-    <li><b>Jumlah seluruh nilai data:</b> hasil penjumlahan semua angka dalam kumpulan data.</li>
-    <li><b>Banyaknya data:</b> jumlah seluruh nilai yang tersedia.</li>
-    <li><b>Mean:</b> nilai rata-rata dari kumpulan data.</li>
-  </ul>
+        <article class="material-card">
+          <h3>4. Simbol dalam Rumus Mean</h3>
+          <p>
+            Simbol x̄ dibaca sebagai x bar dan digunakan untuk menunjukkan
+            nilai rata-rata. Simbol Σ merupakan huruf Yunani sigma yang
+            berarti penjumlahan.
+          </p>
+          <p>
+            Sementara itu, n menunjukkan banyaknya anggota data. Jika terdapat
+            5 nilai, maka n = 5.
+          </p>
+        </article>
 
-  <h3>5. Langkah-Langkah Menghitung Mean</h3>
-  <ol>
-    <li>Perhatikan seluruh nilai data yang diketahui.</li>
-    <li>Jumlahkan semua nilai data.</li>
-    <li>Hitung banyaknya data.</li>
-    <li>Bagilah jumlah seluruh nilai dengan banyaknya data.</li>
-    <li>Tuliskan hasil pembagian sebagai nilai mean.</li>
-  </ol>
+        <article class="material-card">
+          <h3>5. Langkah Menghitung Mean</h3>
+          <ol>
+            <li>Tuliskan seluruh nilai data yang diketahui.</li>
+            <li>Jumlahkan semua nilai data.</li>
+            <li>Hitung banyaknya anggota data.</li>
+            <li>Bagikan jumlah nilai dengan banyaknya data.</li>
+            <li>Tuliskan hasil perhitungan beserta satuannya jika ada.</li>
+          </ol>
+        </article>
 
-  <h3>6. Contoh Penerapan dalam Kehidupan Sehari-hari</h3>
-  <p>Mean dapat digunakan untuk menghitung rata-rata nilai ulangan, rata-rata tinggi badan, rata-rata pengeluaran, dan rata-rata jumlah pengunjung dalam suatu periode.</p>
+        <article class="material-card">
+          <h3>6. Karakteristik Mean</h3>
+          <ul>
+            <li>Menggunakan seluruh nilai dalam kumpulan data.</li>
+            <li>Mudah dihitung dengan operasi penjumlahan dan pembagian.</li>
+            <li>Memiliki satu nilai rata-rata untuk satu kumpulan data.</li>
+            <li>Dapat berupa bilangan bulat maupun desimal.</li>
+            <li>Sensitif terhadap nilai yang sangat besar atau sangat kecil.</li>
+          </ul>
+        </article>
 
-  <p>Contohnya, seorang siswa memperoleh nilai ulangan 70, 80, dan 90. Dengan menghitung mean, siswa tersebut dapat mengetahui rata-rata nilai dari ketiga ulangan tersebut.</p>
+        <article class="material-card">
+          <h3>7. Kelebihan Mean</h3>
+          <ul>
+            <li>Perhitungannya relatif sederhana.</li>
+            <li>Memanfaatkan seluruh nilai data.</li>
+            <li>Mudah digunakan untuk membandingkan kelompok data.</li>
+            <li>Banyak digunakan dalam analisis statistika.</li>
+          </ul>
+        </article>
 
-  <h3>7. Hal yang Perlu Diperhatikan</h3>
-  <ul>
-    <li>Pastikan semua nilai data sudah dijumlahkan dengan benar.</li>
-    <li>Jangan keliru menghitung banyaknya data.</li>
-    <li>Gunakan operasi pembagian setelah mendapatkan jumlah seluruh data.</li>
-    <li>Perhatikan jika hasil mean berbentuk bilangan desimal.</li>
-    <li>Pastikan hasil perhitungan masuk akal berdasarkan nilai data yang tersedia.</li>
-  </ul>
+        <article class="material-card">
+          <h3>8. Kekurangan Mean</h3>
+          <ul>
+            <li>Mudah dipengaruhi oleh nilai ekstrem.</li>
+            <li>Kurang mewakili data jika terdapat pencilan yang besar.</li>
+            <li>Hasil mean terkadang bukan salah satu nilai yang terdapat dalam data.</li>
+          </ul>
+        </article>
 
-  <h3>8. Kesimpulan</h3>
-  <p>Mean merupakan ukuran pemusatan data yang digunakan untuk mengetahui nilai rata-rata. Cara menghitungnya adalah dengan menjumlahkan seluruh nilai data, kemudian membaginya dengan banyaknya data. Dengan memahami konsep mean, kita dapat mengolah dan menafsirkan data sederhana dalam kehidupan sehari-hari.</p>
-</section>
+        <article class="material-card full">
+          <h3>9. Penerapan Mean dalam Kehidupan Sehari-hari</h3>
+          <p>Mean dapat ditemukan dalam berbagai kegiatan, misalnya:</p>
+          <ul>
+            <li><strong>Pendidikan:</strong> menghitung rata-rata nilai ujian mahasiswa.</li>
+            <li><strong>Ekonomi:</strong> menghitung rata-rata pengeluaran harian.</li>
+            <li><strong>Kesehatan:</strong> menghitung rata-rata berat badan dalam kelompok.</li>
+            <li><strong>Olahraga:</strong> menghitung rata-rata skor pertandingan.</li>
+            <li><strong>Lingkungan:</strong> menghitung rata-rata suhu harian.</li>
+          </ul>
+        </article>
 
-    <section id="contoh">
-  <h2>Contoh Soal dan Pembahasan</h2>
+        <article class="material-card full">
+          <h3>10. Hal yang Perlu Diperhatikan</h3>
+          <p>
+            Mean tidak selalu menggambarkan kondisi setiap anggota data.
+            Sebagai contoh, jika pendapatan sebagian besar orang relatif
+            rendah tetapi terdapat satu orang dengan pendapatan sangat tinggi,
+            nilai mean dapat menjadi lebih besar daripada kondisi yang umum
+            dialami anggota kelompok tersebut.
+          </p>
+          <p>
+            Oleh karena itu, mean sebaiknya dipahami bersama karakteristik
+            data lainnya agar kesimpulan yang diperoleh lebih tepat.
+          </p>
+        </article>
 
-  <p>Perhatikan beberapa contoh berikut untuk memahami cara menghitung mean secara bertahap.</p>
+      </div>
+    </section>
 
-  <h3>Contoh 1: Data Sederhana</h3>
-  <p><b>Soal:</b> Diketahui data 4, 6, dan 8. Tentukan mean dari data tersebut!</p>
+    <!-- CONTOH SOAL -->
+    <section class="section" id="contoh">
+      <div class="section-heading">
+        <span class="label">STEP BY STEP EXAMPLES</span>
+        <h2>5 Contoh Soal dan Pembahasan</h2>
+        <p>Amati cara penyelesaian setiap soal berikut.</p>
+      </div>
 
-  <p><b>Langkah 1: Menuliskan data</b></p>
-  <p>Data yang diketahui adalah 4, 6, dan 8.</p>
+      <div class="example-grid">
 
-  <p><b>Langkah 2: Menjumlahkan seluruh data</b></p>
-  <p>4 + 6 + 8 = 18.</p>
+        <article class="example-card">
+          <span class="example-number">CONTOH 01</span>
+          <h3>Rata-Rata Nilai Ujian</h3>
+          <p>
+            Nilai lima mahasiswa adalah 70, 80, 90, 60, dan 100.
+            Tentukan mean dari data tersebut.
+          </p>
+          <div class="answer-box">
+            <strong>Langkah 1: Jumlahkan seluruh data.</strong>
+            <p>70 + 80 + 90 + 60 + 100 = 400</p>
+            <strong>Langkah 2: Hitung banyak data.</strong>
+            <p>n = 5</p>
+            <strong>Langkah 3: Gunakan rumus mean.</strong>
+            <p>Mean = 400 ÷ 5</p>
+            <strong>Kesimpulan: Mean = 80.</strong>
+          </div>
+        </article>
 
-  <p><b>Langkah 3: Menghitung banyaknya data</b></p>
-  <p>Terdapat 3 nilai data.</p>
+        <article class="example-card">
+          <span class="example-number">CONTOH 02</span>
+          <h3>Rata-Rata Pengeluaran</h3>
+          <p>
+            Pengeluaran seseorang selama empat hari adalah
+            Rp10.000, Rp15.000, Rp20.000, dan Rp15.000.
+            Berapa rata-rata pengeluarannya?
+          </p>
+          <div class="answer-box">
+            <strong>Jumlah seluruh pengeluaran:</strong>
+            <p>10.000 + 15.000 + 20.000 + 15.000 = 60.000</p>
+            <strong>Banyak data:</strong>
+            <p>n = 4</p>
+            <strong>Perhitungan:</strong>
+            <p>60.000 ÷ 4 = 15.000</p>
+            <strong>Kesimpulan: Rp15.000 per hari.</strong>
+          </div>
+        </article>
 
-  <p><b>Langkah 4: Menghitung mean</b></p>
-  <div class="rumus">Mean = 18 ÷ 3 = 6</div>
+        <article class="example-card">
+          <span class="example-number">CONTOH 03</span>
+          <h3>Rata-Rata Tinggi Badan</h3>
+          <p>
+            Tinggi lima mahasiswa adalah 150, 155, 160, 165,
+            dan 170 cm. Tentukan mean tinggi badan mereka.
+          </p>
+          <div class="answer-box">
+            <strong>Jumlah seluruh data:</strong>
+            <p>150 + 155 + 160 + 165 + 170 = 800</p>
+            <strong>Banyak data:</strong>
+            <p>n = 5</p>
+            <strong>Perhitungan:</strong>
+            <p>800 ÷ 5 = 160</p>
+            <strong>Kesimpulan: 160 cm.</strong>
+          </div>
+        </article>
 
-  <p><b>Kesimpulan:</b> Jadi, mean dari data tersebut adalah 6.</p>
+        <article class="example-card">
+          <span class="example-number">CONTOH 04</span>
+          <h3>Mean dengan Data Desimal</h3>
+          <p>
+            Hasil pengukuran suhu selama empat hari adalah
+            28, 29, 30, dan 31 derajat Celsius.
+            Tentukan suhu rata-ratanya.
+          </p>
+          <div class="answer-box">
+            <strong>Jumlah seluruh data:</strong>
+            <p>28 + 29 + 30 + 31 = 118</p>
+            <strong>Banyak data:</strong>
+            <p>n = 4</p>
+            <strong>Perhitungan:</strong>
+            <p>118 ÷ 4 = 29,5</p>
+            <strong>Kesimpulan: 29,5°C.</strong>
+          </div>
+        </article>
 
-  <h3>Contoh 2: Nilai Ulangan</h3>
-  <p><b>Soal:</b> Rina memperoleh nilai ulangan Matematika sebesar 70, 80, 90, dan 80. Berapakah rata-rata nilai Rina?</p>
+        <article class="example-card">
+          <span class="example-number">CONTOH 05</span>
+          <h3>Mencari Nilai yang Belum Diketahui</h3>
+          <p>
+            Rata-rata lima nilai adalah 80. Empat nilai yang diketahui
+            adalah 70, 85, 75, dan 90. Tentukan nilai kelima.
+          </p>
+          <div class="answer-box">
+            <strong>Langkah 1: Cari jumlah seluruh nilai.</strong>
+            <p>80 × 5 = 400</p>
+            <strong>Langkah 2: Jumlahkan nilai yang diketahui.</strong>
+            <p>70 + 85 + 75 + 90 = 320</p>
+            <strong>Langkah 3: Cari nilai yang belum diketahui.</strong>
+            <p>400 − 320 = 80</p>
+            <strong>Kesimpulan: Nilai kelima adalah 80.</strong>
+          </div>
+        </article>
 
-  <p><b>Langkah 1: Menuliskan data</b></p>
-  <p>70, 80, 90, dan 80.</p>
+      </div>
+    </section>
 
-  <p><b>Langkah 2: Menjumlahkan seluruh nilai</b></p>
-  <p>70 + 80 + 90 + 80 = 320.</p>
+    <!-- LATIHAN -->
+    <section class="section" id="latihan">
+      <div class="section-heading">
+        <span class="label">TEST YOUR KNOWLEDGE</span>
+        <h2>Mini Quiz MeanQuest</h2>
+        <p>Kerjakan 10 soal berikut untuk menguji pemahamanmu.</p>
+      </div>
 
-  <p><b>Langkah 3: Menghitung banyaknya nilai</b></p>
-  <p>Banyaknya nilai adalah 4.</p>
+      <div class="score-card">
+        <h3>Skor Belajarmu</h3>
+        <div id="skor">0</div>
+        <p id="pesan-skor">Setiap jawaban benar bernilai 10 poin.</p>
+        <p id="jumlah-terjawab">0 dari 10 soal dijawab</p>
+      </div>
 
-  <p><b>Langkah 4: Menghitung rata-rata</b></p>
-  <div class="rumus">Mean = 320 ÷ 4 = 80</div>
+      <div class="quiz-list" id="daftar-kuis">
 
-  <p><b>Kesimpulan:</b> Rata-rata nilai ulangan Rina adalah 80.</p>
+        <article class="quiz-card">
+          <h3>Soal 1</h3>
+          <p>Mean dari 4, 6, dan 8 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-1" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(1, 6)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-1"></p>
+        </article>
 
-  <h3>Contoh 3: Soal Cerita</h3>
-  <p><b>Soal:</b> Selama 5 hari, jumlah buku yang dibaca Andi berturut-turut adalah 2, 3, 4, 3, dan 3 buku. Berapakah rata-rata jumlah buku yang dibaca Andi setiap hari?</p>
+        <article class="quiz-card">
+          <h3>Soal 2</h3>
+          <p>Mean dari 10, 20, dan 30 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-2" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(2, 20)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-2"></p>
+        </article>
 
-  <p><b>Langkah 1: Mengidentifikasi informasi penting</b></p>
-  <p>Data jumlah buku: 2, 3, 4, 3, dan 3.</p>
-  <p>Banyak hari pengamatan: 5 hari.</p>
+        <article class="quiz-card">
+          <h3>Soal 3</h3>
+          <p>Mean dari 5, 10, 15, dan 20 adalah ...</p>
+          <input class="quiz-input" type="number" step="any" id="jawaban-3" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(3, 12.5)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-3"></p>
+        </article>
 
-  <p><b>Langkah 2: Menjumlahkan data</b></p>
-  <p>2 + 3 + 4 + 3 + 3 = 15.</p>
+        <article class="quiz-card">
+          <h3>Soal 4</h3>
+          <p>Jumlah data 100 dan banyak data 5. Berapakah mean-nya?</p>
+          <input class="quiz-input" type="number" id="jawaban-4" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(4, 20)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-4"></p>
+        </article>
 
-  <p><b>Langkah 3: Menghitung mean</b></p>
-  <div class="rumus">Mean = 15 ÷ 5 = 3</div>
+        <article class="quiz-card">
+          <h3>Soal 5</h3>
+          <p>Mean dari 60, 70, 80, dan 90 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-5" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(5, 75)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-5"></p>
+        </article>
 
-  <p><b>Kesimpulan:</b> Rata-rata jumlah buku yang dibaca Andi adalah 3 buku per hari.</p>
+        <article class="quiz-card">
+          <h3>Soal 6</h3>
+          <p>Mean dari 2, 4, 6, 8, dan 10 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-6" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(6, 6)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-6"></p>
+        </article>
 
-  <h3>Hal Penting dari Contoh</h3>
-  <p>Ketiga contoh menunjukkan bahwa langkah menghitung mean selalu sama. Perbedaannya terletak pada bentuk penyajian data. Pada soal cerita, kita perlu membaca soal dengan teliti untuk menemukan informasi yang diperlukan sebelum melakukan perhitungan.</p>
-</section>
+        <article class="quiz-card">
+          <h3>Soal 7</h3>
+          <p>Jika mean 4 data adalah 15, berapakah jumlah seluruh datanya?</p>
+          <input class="quiz-input" type="number" id="jawaban-7" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(7, 60)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-7"></p>
+        </article>
 
-    <section id="latihan">
-  <h2>Latihan 5 Soal Mean</h2>
-  <div class="rumus" id="skor">
-  Skor kamu: 0 dari 5
-</div>
-<button id="ulangi-latihan" type="button">
-  Ulangi Latihan
-</button>
-  <p>Kerjakan soal berikut untuk menguji pemahamanmu tentang mean atau rata-rata.</p>
+        <article class="quiz-card">
+          <h3>Soal 8</h3>
+          <p>Mean dari 12, 14, 16, dan 18 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-8" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(8, 15)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-8"></p>
+        </article>
 
-  <div class="latihan-item">
-    <h3>Soal 1</h3>
-    <p>Diketahui data 2, 4, dan 6. Berapakah nilai mean dari data tersebut?</p>
-    <input type="number" id="jawaban1" placeholder="Masukkan jawaban">
-    <button class="cek-jawaban" data-target="jawaban1" data-benar="4" data-hasil="hasil1">Periksa Jawaban</button>
-    <p id="hasil1"></p>
-  </div>
+        <article class="quiz-card">
+          <h3>Soal 9</h3>
+          <p>Nilai rata-rata 3 mahasiswa adalah 80. Jumlah seluruh nilainya adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-9" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(9, 240)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-9"></p>
+        </article>
 
-  <div class="latihan-item">
-    <h3>Soal 2</h3>
-    <p>Diketahui data 5, 7, dan 9. Berapakah nilai mean-nya?</p>
-    <input type="number" id="jawaban2" placeholder="Masukkan jawaban">
-    <button class="cek-jawaban" data-target="jawaban2" data-benar="7" data-hasil="hasil2">Periksa Jawaban</button>
-    <p id="hasil2"></p>
-  </div>
+        <article class="quiz-card">
+          <h3>Soal 10</h3>
+          <p>Mean dari 50, 60, 70, 80, dan 90 adalah ...</p>
+          <input class="quiz-input" type="number" id="jawaban-10" placeholder="Masukkan jawaban">
+          <button class="cek-jawaban" onclick="cekJawaban(10, 70)">Periksa Jawaban</button>
+          <p class="hasil-jawaban" id="hasil-10"></p>
+        </article>
 
-  <div class="latihan-item">
-    <h3>Soal 3</h3>
-    <p>Diketahui data 6, 8, 10, dan 12. Hitunglah nilai mean-nya!</p>
-    <input type="number" id="jawaban3" placeholder="Masukkan jawaban">
-    <button class="cek-jawaban" data-target="jawaban3" data-benar="9" data-hasil="hasil3">Periksa Jawaban</button>
-    <p id="hasil3"></p>
-  </div>
+      </div>
 
-  <div class="latihan-item">
-    <h3>Soal 4</h3>
-    <p>Nilai ulangan seorang siswa adalah 70, 80, dan 90. Berapakah nilai rata-ratanya?</p>
-    <input type="number" id="jawaban4" placeholder="Masukkan jawaban">
-    <button class="cek-jawaban" data-target="jawaban4" data-benar="80" data-hasil="hasil4">Periksa Jawaban</button>
-    <p id="hasil4"></p>
-  </div>
+      <div class="section-actions">
+        <button class="btn btn-primary" onclick="ulangiLatihan()">Ulangi Latihan</button>
+      </div>
 
-  <div class="latihan-item">
-    <h3>Soal 5</h3>
-    <p>Diketahui data 5, 6, 7, 8, dan 10. Berapakah nilai mean dari data tersebut?</p>
-    <input type="number" id="jawaban5" placeholder="Masukkan jawaban">
-    <button class="cek-jawaban" data-target="jawaban5" data-benar="7.2" data-hasil="hasil5">Periksa Jawaban</button>
-    <p id="hasil5"></p>
-  </div>
-</section>
+      <!-- TANTANGAN -->
+      <div class="challenge-section">
+        <div class="challenge-header">
+          <h2>MeanQuest Challenge</h2>
+          <p>Siap menghadapi tantangan yang lebih menarik?</p>
+        </div>
 
+        <div class="challenge-story">
+          <h3>Kasus: Rata-Rata Nilai Kelompok</h3>
+          <p>
+            Sebuah kelompok mahasiswa memperoleh nilai 70, 80, 85, 90,
+            dan 75. Hitunglah rata-rata nilai kelompok tersebut.
+          </p>
+          <p><strong>Pertanyaan:</strong> Berapakah mean dari kelima nilai tersebut?</p>
+          <input type="number" step="any" class="challenge-input" id="jawaban-tantangan" placeholder="Masukkan jawaban">
+          <button class="check-challenge" onclick="cekTantangan()">Periksa Jawaban</button>
+          <p class="challenge-result" id="hasil-tantangan"></p>
+        </div>
+      </div>
+    </section>
 
- <footer>
-  <div class="footer-icon">🌟 📚 🧮</div>
-  <h3>MeanQuest</h3>
-  <p>Belajar Mean Jadi Lebih Seru!</p>
-  <p>Terus belajar, terus berkembang, dan raih prestasimu!</p>
-  <p class="footer-copy">© 2026 MeanQuest. Media Pembelajaran Statistika.</p>
-</footer>
+    <!-- RANGKUMAN -->
+    <section class="section" id="rangkuman">
+      <div class="section-heading">
+        <span class="label">LET'S REVIEW</span>
+        <h2>Rangkuman Pembelajaran</h2>
+        <p>Ingat kembali konsep penting yang sudah dipelajari.</p>
+      </div>
 
+      <div class="material-grid">
+        <article class="material-card full">
+          <h3>Hal Penting tentang Mean</h3>
+          <ul>
+            <li>Mean merupakan ukuran pemusatan data atau rata-rata hitung.</li>
+            <li>Mean diperoleh dengan membagi jumlah seluruh data dengan banyaknya data.</li>
+            <li>Rumus mean adalah x̄ = Σx / n.</li>
+            <li>Mean menggunakan seluruh nilai dalam kumpulan data.</li>
+            <li>Nilai ekstrem dapat memengaruhi hasil mean.</li>
+            <li>Mean dapat digunakan dalam pendidikan, ekonomi, kesehatan, dan bidang lainnya.</li>
+          </ul>
+          <div class="formula-card">
+            <div class="formula">Mean = Jumlah seluruh data ÷ Banyak data</div>
+          </div>
+        </article>
+      </div>
 
+      <!-- REFLEKSI -->
+      <div class="reflection">
+        <h3>Bagaimana pengalaman belajarmu?</h3>
+        <p>Pilih jawaban yang menggambarkan pemahamanmu setelah belajar.</p>
+        <div class="reflection-buttons">
+          <button onclick="pilihRefleksi('Saya sudah memahami materi mean dengan baik.')">Sudah paham</button>
+          <button onclick="pilihRefleksi('Saya cukup memahami materi, tetapi masih perlu latihan.')">Cukup paham</button>
+          <button onclick="pilihRefleksi('Saya masih perlu mempelajari kembali materi mean.')">Perlu belajar lagi</button>
+        </div>
+        <p id="hasil-refleksi"></p>
+      </div>
+    </section>
 
+  </main>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">📊 Mean<span>Quest</span></div>
+    <p>Media Pembelajaran Statistika: Mean atau Rata-Rata</p>
+    <p>Belajar, Berlatih, dan Pahami Data dengan Lebih Baik.</p>
+    <p>© 2026 MeanQuest | Media Pembelajaran Matematika</p>
+  </footer>
 
+  <!-- JAVASCRIPT -->
+  <script>
+    let skor = 0;
+    let soalDijawab = [];
 
+    function cekJawaban(nomor, jawabanBenar) {
+      const input = document.getElementById("jawaban-" + nomor);
+      const hasil = document.getElementById("hasil-" + nomor);
+      const tombol = input.nextElementSibling;
 
+      if (input.value.trim() === "") {
+        hasil.textContent = "Masukkan jawaban terlebih dahulu.";
+        hasil.style.color = "#d97706";
+        return;
+      }
 
+      if (soalDijawab.includes(nomor)) {
+        hasil.textContent = "Soal ini sudah diperiksa. Kamu bisa mengulang latihan.";
+        return;
+      }
 
+      const jawaban = Number(input.value);
 
+      if (Math.abs(jawaban - jawabanBenar) < 0.001) {
+        skor += 10;
+        soalDijawab.push(nomor);
+        hasil.textContent = "Benar! Kamu memperoleh 10 poin.";
+        hasil.style.color = "#16845b";
+      } else {
+        hasil.textContent = "Belum tepat. Coba periksa kembali perhitunganmu.";
+        hasil.style.color = "#d34b4b";
+        return;
+      }
 
+      input.disabled = true;
+      tombol.disabled = true;
 
+      document.getElementById("skor").textContent = skor;
+      document.getElementById("jumlah-terjawab").textContent =
+        soalDijawab.length + " dari 10 soal dijawab";
 
+      const pesan = document.getElementById("pesan-skor");
+
+      if (skor === 100) {
+        pesan.textContent = "Luar biasa! Semua jawabanmu benar. Kamu menguasai mean!";
+      } else if (skor >= 60) {
+        pesan.textContent = "Hebat! Pemahamanmu semakin baik. Teruskan!";
+      } else {
+        pesan.textContent = "Tetap semangat! Kerjakan soal lainnya.";
+      }
+    }
+
+    function ulangiLatihan() {
+      skor = 0;
+      soalDijawab = [];
+
+      document.getElementById("skor").textContent = "0";
+      document.getElementById("pesan-skor").textContent =
+        "Setiap jawaban benar bernilai 10 poin.";
+      document.getElementById("jumlah-terjawab").textContent =
+        "0 dari 10 soal dijawab";
+
+      for (let i = 1; i <= 10; i++) {
+        document.getElementById("jawaban-" + i).value = "";
+        document.getElementById("jawaban-" + i).disabled = false;
+        document.getElementById("hasil-" + i).textContent = "";
+        document.getElementById("jawaban-" + i).nextElementSibling.disabled = false;
+      }
+
+      document.getElementById("jawaban-tantangan").value = "";
+      document.getElementById("hasil-tantangan").textContent = "";
+    }
+
+    function cekTantangan() {
+      const input = document.getElementById("jawaban-tantangan");
+      const hasil = document.getElementById("hasil-tantangan");
+
+      if (input.value.trim() === "") {
+        hasil.textContent = "Masukkan jawaban terlebih dahulu.";
+        hasil.style.color = "#d97706";
+        return;
+      }
+
+      if (Math.abs(Number(input.value) - 80) < 0.001) {
+        hasil.textContent = "Benar! Jumlah data 400 dibagi 5 menghasilkan mean 80.";
+        hasil.style.color = "#16845b";
+      } else {
+        hasil.textContent = "Belum tepat. Jumlahkan semua nilai, kemudian bagi dengan 5.";
+        hasil.style.color = "#d34b4b";
+      }
+    }
+
+    function pilihRefleksi(pesan) {
+      const hasil = document.getElementById("hasil-refleksi");
+      hasil.textContent = "Terima kasih atas refleksimu! " + pesan;
+    }
+  </script>
+
+</body>
+</html>
