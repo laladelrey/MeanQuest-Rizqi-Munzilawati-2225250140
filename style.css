@@ -2697,3 +2697,761 @@ footer p {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================================
+   AI TUTOR MEANQUEST
+   ========================================================= */
+
+.ai-tutor-section {
+  scroll-margin-top: 100px;
+}
+
+.ai-tutor-container {
+  max-width: 850px;
+  margin: 35px auto 0;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid rgba(36, 59, 83, 0.12);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(36, 59, 83, 0.08);
+}
+
+.ai-tutor-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 25px;
+  background: linear-gradient(135deg, #243b53, #3b82a0);
+  color: #ffffff;
+}
+
+.ai-tutor-avatar {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.ai-tutor-header h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.ai-tutor-header p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.ai-tutor-status {
+  margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ai-tutor-content {
+  min-height: 300px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 25px;
+  background: #f7f9fc;
+}
+
+.ai-message {
+  max-width: 85%;
+  padding: 17px 19px;
+  border-radius: 16px;
+  border: 1px solid #e3eaf1;
+  background: #ffffff;
+  color: #334155;
+  line-height: 1.7;
+  box-shadow: 0 4px 12px rgba(36, 59, 83, 0.04);
+}
+
+.ai-message-label {
+  margin-bottom: 8px;
+  color: #287c91;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-message p {
+  margin: 0 0 10px;
+}
+
+.ai-message p:last-child {
+  margin-bottom: 0;
+}
+
+.user-message {
+  max-width: 85%;
+  width: fit-content;
+  margin: 18px 0 18px auto;
+  padding: 13px 17px;
+  border-radius: 16px 16px 4px 16px;
+  background: #243b53;
+  color: #ffffff;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ai-tutor-input-area {
+  display: flex;
+  gap: 12px;
+  padding: 20px 25px;
+  border-top: 1px solid #e8edf2;
+  background: #ffffff;
+}
+
+.ai-tutor-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #d7e0e8;
+  border-radius: 12px;
+  outline: none;
+  font: inherit;
+}
+
+.ai-tutor-input-area input:focus {
+  border-color: #3b82a0;
+  box-shadow: 0 0 0 3px rgba(59, 130, 160, 0.12);
+}
+
+.ai-tutor-input-area button {
+  padding: 0 23px;
+  border: none;
+  border-radius: 12px;
+  background: #287c91;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ai-tutor-input-area button:hover {
+  background: #205f73;
+  transform: translateY(-1px);
+}
+
+.ai-tutor-note {
+  margin: 0;
+  padding: 0 25px 18px;
+  background: #ffffff;
+  color: #8492a3;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .ai-tutor-header {
+    padding: 18px;
+    flex-wrap: wrap;
+  }
+
+  .ai-tutor-status {
+    margin-left: 0;
+  }
+
+  .ai-tutor-content {
+    padding: 18px;
+  }
+
+  .ai-tutor-input-area {
+    padding: 15px;
+    gap: 8px;
+  }
+
+  .ai-tutor-input-area button {
+    padding: 0 15px;
+  }
+
+  .ai-message,
+  .user-message {
+    max-width: 95%;
+  }
+}
+/* =========================================================
+   MEANQUEST - HAPPY COLORFUL VISUAL ENHANCEMENT
+   Tambahan desain tanpa menghapus CSS lama
+========================================================= */
+
+/* LATAR BELAKANG LEBIH HIDUP */
+body {
+    background:
+        radial-gradient(circle at 5% 12%, rgba(66,133,212,0.07), transparent 22%),
+        radial-gradient(circle at 95% 35%, rgba(54,169,154,0.07), transparent 22%),
+        radial-gradient(circle at 10% 85%, rgba(245,196,81,0.08), transparent 20%),
+        #f4f7fb;
+}
+
+/* NAVBAR LEBIH ELEGAN */
+.navbar {
+    box-shadow: 0 5px 22px rgba(36,59,83,0.07);
+}
+
+.nav-links a {
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: linear-gradient(135deg, #edf4fd, #eaf8f5);
+    color: #2869b5;
+    transform: translateY(-2px);
+}
+
+/* HERO LEBIH CETAR */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(245,196,81,0.25), transparent 18%),
+        radial-gradient(circle at 8% 85%, rgba(54,169,154,0.17), transparent 20%),
+        linear-gradient(135deg, #eaf3ff, #f7fbff 48%, #eaf8f5);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 5%;
+    bottom: -100px;
+    border: 25px solid rgba(137,120,201,0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.eyebrow {
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(36,59,83,0.07);
+}
+
+/* TOMBOL LEBIH MENARIK */
+.btn-primary {
+    background: linear-gradient(135deg, #4285d4, #36a99a);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 12px 25px rgba(66,133,212,0.25);
+}
+
+.btn-secondary:hover {
+    background: #edf4fd;
+}
+
+/* KARTU MEMILIKI INTERAKSI LEBIH HALUS */
+.material-card,
+.example-card,
+.flow-card,
+.quick-card,
+.quiz-card,
+.progress-card {
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+}
+
+.material-card:hover,
+.example-card:hover,
+.flow-card:hover,
+.quick-card:hover,
+.quiz-card:hover {
+    border-color: rgba(66,133,212,0.28);
+}
+
+/* IKON MENU LEBIH CERIA */
+.quick-icon {
+    transition: transform 0.3s ease;
+}
+
+.quick-card:hover .quick-icon {
+    transform: rotate(-7deg) scale(1.1);
+}
+
+/* FORMULA LEBIH MENONJOL */
+.formula-card {
+    background: linear-gradient(135deg, #edf4fd, #f1efff);
+    box-shadow: inset 0 0 0 1px rgba(66,133,212,0.06);
+}
+
+/* PROGRESS LEBIH CERIA */
+.progress-fill {
+    background: linear-gradient(
+        90deg,
+        #4285d4,
+        #36a99a,
+        #f5c451,
+        #f28b72
+    );
+}
+
+/* SELEKSI TEKS */
+::selection {
+    background: #dceafa;
+    color: #243b53;
+}
+
+/* FOKUS INPUT LEBIH JELAS */
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(66,133,212,0.35);
+    outline-offset: 3px;
+}
+/* =========================================================
+   MEANQUEST - RMT & MATHEMATICAL LITERACY DESIGN
+========================================================= */
+
+/* KARTU AKTIVITAS RMT */
+.rmt-card {
+    position: relative;
+    overflow: hidden;
+    margin: 25px 0;
+    padding: 30px;
+    border: 1px solid #e1e9f1;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #ffffff, #f8fbff);
+    box-shadow: 0 10px 28px rgba(36,59,83,0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rmt-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(36,59,83,0.12);
+}
+
+.rmt-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #4285d4, #36a99a, #f5c451, #f28b72);
+}
+
+/* JUDUL DAN KONTEKS RMT */
+.rmt-card h3 {
+    color: #243b53;
+    margin-bottom: 12px;
+}
+
+.rmt-card p {
+    line-height: 1.8;
+}
+
+.rmt-context {
+    margin: 18px 0;
+    padding: 20px;
+    border-left: 5px solid #4285d4;
+    border-radius: 15px;
+    background: #edf4fd;
+}
+
+/* TAHAP RMT */
+.rmt-stage {
+    margin-top: 18px;
+    padding: 22px;
+    border: 1px solid #e1e9f1;
+    border-radius: 18px;
+    background: #ffffff;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.rmt-stage:hover {
+    border-color: #36a99a;
+    transform: translateX(3px);
+}
+
+.rmt-stage h4 {
+    margin-bottom: 10px;
+    color: #2869b5;
+}
+
+/* TABEL DATA RMT */
+.rmt-card table,
+.data-table {
+    width: 100%;
+    margin: 18px 0;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.rmt-card th,
+.rmt-card td,
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    border: 1px solid #e1e9f1;
+    text-align: left;
+}
+
+.rmt-card th,
+.data-table th {
+    background: #243b53;
+    color: #ffffff;
+}
+
+.rmt-card tr:nth-child(even),
+.data-table tr:nth-child(even) {
+    background: #edf4fd;
+}
+
+/* KARTU LATIHAN LITERASI */
+.literacy-section {
+    scroll-margin-top: 100px;
+}
+
+#daftar-literasi {
+    display: grid;
+    gap: 25px;
+    margin-top: 28px;
+}
+
+.literacy-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #e1e9f1;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 9px 26px rgba(36,59,83,0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.literacy-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 32px rgba(36,59,83,0.11);
+}
+
+.literacy-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #8978c9, #4285d4, #36a99a);
+}
+
+.literacy-header {
+    margin-bottom: 18px;
+}
+
+.literacy-header h3 {
+    color: #243b53;
+    margin-bottom: 8px;
+}
+
+.literacy-context {
+    margin: 18px 0;
+    padding: 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #edf4fd, #f1efff);
+    color: #304257;
+}
+
+.literacy-stage {
+    margin-top: 16px;
+    padding: 20px;
+    border: 1px solid #e1e9f1;
+    border-radius: 16px;
+    background: #fbfcff;
+}
+
+.literacy-stage h4 {
+    margin-bottom: 9px;
+    color: #4285d4;
+}
+
+/* AREA JAWABAN */
+.rmt-card textarea,
+.literacy-card textarea {
+    width: 100%;
+    min-height: 105px;
+    margin-top: 12px;
+    padding: 14px;
+    resize: vertical;
+    border: 2px solid #e1e9f1;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #304257;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rmt-card textarea:focus,
+.literacy-card textarea:focus {
+    border-color: #4285d4;
+    box-shadow: 0 0 0 4px rgba(66,133,212,0.10);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .rmt-card,
+    .literacy-card {
+        padding: 21px 17px;
+        border-radius: 19px;
+    }
+
+    .rmt-stage,
+    .literacy-stage {
+        padding: 17px;
+    }
+
+    .rmt-card th,
+    .rmt-card td,
+    .data-table th,
+    .data-table td {
+        padding: 9px;
+        font-size: 0.85rem;
+    }
+}
+/* =========================================================
+   MEANQUEST - AI TUTOR COLORFUL DESIGN
+========================================================= */
+
+.ai-tutor-section {
+    scroll-margin-top: 100px;
+}
+
+.ai-tutor-container {
+    overflow: hidden;
+    border: 1px solid #e1e9f1;
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 14px 35px rgba(36,59,83,0.10);
+}
+
+.ai-tutor-header {
+    position: relative;
+    padding: 23px;
+    background: linear-gradient(120deg, #243b53, #2869b5, #36a99a);
+    color: #ffffff;
+}
+
+.ai-tutor-header h3,
+.ai-tutor-header p {
+    color: #ffffff;
+}
+
+.ai-tutor-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f5c451, #f28b72);
+    color: #243b53;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.ai-tutor-status {
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    color: #ffffff;
+    font-size: 0.8rem;
+}
+
+.ai-tutor-content {
+    min-height: 300px;
+    max-height: 470px;
+    padding: 25px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(137,120,201,0.07), transparent 25%),
+        #f8fbff;
+}
+
+.ai-message {
+    max-width: 88%;
+    margin-bottom: 18px;
+    padding: 17px 19px;
+    border: 1px solid #e1e9f1;
+    border-radius: 18px 18px 18px 5px;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(36,59,83,0.06);
+    line-height: 1.75;
+}
+
+.ai-message-label {
+    margin-bottom: 7px;
+    color: #2869b5;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+
+.user-message {
+    max-width: 82%;
+    margin: 15px 0 15px auto;
+    padding: 15px 18px;
+    border-radius: 18px 18px 5px 18px;
+    background: linear-gradient(135deg, #4285d4, #36a99a);
+    color: #ffffff;
+    line-height: 1.7;
+    box-shadow: 0 5px 15px rgba(66,133,212,0.15);
+}
+
+.ai-tutor-input-area {
+    display: flex;
+    gap: 12px;
+    padding: 18px;
+    border-top: 1px solid #e1e9f1;
+    background: #ffffff;
+}
+
+.ai-tutor-input-area input {
+    min-width: 0;
+    flex: 1;
+    padding: 14px 17px;
+    border: 2px solid #e1e9f1;
+    border-radius: 14px;
+    outline: none;
+    font: inherit;
+}
+
+.ai-tutor-input-area input:focus {
+    border-color: #4285d4;
+    box-shadow: 0 0 0 4px rgba(66,133,212,0.10);
+}
+
+.ai-tutor-input-area button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4285d4, #36a99a);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-tutor-input-area button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(66,133,212,0.22);
+}
+
+.ai-tutor-note {
+    padding: 0 18px 17px;
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .ai-tutor-header {
+        padding: 18px;
+    }
+
+    .ai-tutor-content {
+        min-height: 260px;
+        padding: 17px;
+    }
+
+    .ai-message,
+    .user-message {
+        max-width: 95%;
+    }
+
+    .ai-tutor-input-area {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .ai-tutor-input-area button {
+        padding: 12px 15px;
+    }
+}
+/* =========================================================
+   MEANQUEST - FINAL INTERACTION POLISH
+========================================================= */
+
+/* TRANSISI HALUS ANTARBAGIAN */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ANIMASI MUNCUL */
+@keyframes meanQuestFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EFEK HOVER KARTU */
+.material-card:hover,
+.example-card:hover,
+.quiz-card:hover,
+.literacy-card:hover,
+.rmt-card:hover {
+    transform: translateY(-5px);
+}
+
+/* TOMBOL */
+button,
+.btn-primary,
+.btn-secondary {
+    transition: all 0.25s ease;
+}
+
+button:active,
+.btn-primary:active,
+.btn-secondary:active {
+    transform: scale(0.97);
+}
+
+/* INPUT DAN TEXTAREA */
+input,
+textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* SCROLLBAR CHAT */
+.ai-tutor-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.ai-tutor-content::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background: #b9cce3;
+}
+
+.ai-tutor-content::-webkit-scrollbar-track {
+    background: #edf4fd;
+}
+
+/* AKSESIBILITAS: KURANGI ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

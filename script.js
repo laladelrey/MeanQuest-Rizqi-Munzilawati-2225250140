@@ -1,71 +1,21 @@
 /* =========================================================
    MEANQUEST - SCRIPT.JS
+   PENGEMBANGAN RMT + 4 INDIKATOR + AI SCAFFOLDING
    ========================================================= */
 
 
 /* =========================================================
-   1. DATA LATIHAN DASAR
-   ========================================================= */
-
-const soalBenar = new Set();
-
-const pembahasan = {
-  jawaban1:
-    "Pembahasan: 2 + 4 + 6 = 12. Banyak data = 3. Mean = 12 ÷ 3 = 4.",
-
-  jawaban2:
-    "Pembahasan: 5 + 7 + 9 = 21. Banyak data = 3. Mean = 21 ÷ 3 = 7.",
-
-  jawaban3:
-    "Pembahasan: 6 + 8 + 10 + 12 = 36. Banyak data = 4. Mean = 36 ÷ 4 = 9.",
-
-  jawaban4:
-    "Pembahasan: 70 + 80 + 90 = 240. Banyak data = 3. Mean = 240 ÷ 3 = 80.",
-
-  jawaban5:
-    "Pembahasan: 5 + 6 + 7 + 8 + 10 = 36. Banyak data = 5. Mean = 36 ÷ 5 = 7,2."
-};
-
-
-/* =========================================================
-   2. ELEMENT LATIHAN DASAR
-   ========================================================= */
-
-const tombolJawaban =
-  document.querySelectorAll(".cek-jawaban");
-
-const skorElement =
-  document.getElementById("skor");
-
-const pesanSkor =
-  document.getElementById("pesan-skor");
-
-const tombolUlangi =
-  document.getElementById("ulangi-latihan");
-
-
-/* =========================================================
-   3. PROGRESS BELAJAR
+   1. PROGRESS BELAJAR
    ========================================================= */
 
 let progressLevel = 1;
-
-
-/*
-  Level progress:
-
-  Level 1 = Materi       = 25%
-  Level 2 = Contoh       = 50%
-  Level 3 = Latihan      = 75%
-  Level 4 = Tantangan    = 100%
-*/
 
 function updateProgress(level) {
 
   progressLevel = level;
 
   const progressBar =
-    document.getElementById("progress-bar");
+    document.querySelector(".progress-fill");
 
   const progressText =
     document.getElementById("progress-text");
@@ -81,17 +31,19 @@ function updateProgress(level) {
     persen = 50;
   } else if (level === 3) {
     persen = 75;
-  } else if (level >= 4) {
+  } else {
     persen = 100;
   }
 
-  progressBar.style.width = persen + "%";
+  if (progressBar) {
+    progressBar.style.width = persen + "%";
+  }
 
-  progressText.textContent =
-    persen + "%";
+  if (progressText) {
+    progressText.textContent = persen + "%";
+  }
 
-
-  progressSteps.forEach(function(step, index) {
+  progressSteps.forEach(function (step, index) {
 
     step.classList.remove("active");
     step.classList.remove("completed");
@@ -99,13 +51,11 @@ function updateProgress(level) {
     const nomor = index + 1;
 
     if (nomor < level) {
-
       step.classList.add("completed");
+    }
 
-    } else if (nomor === level) {
-
+    if (nomor === level) {
       step.classList.add("active");
-
     }
 
   });
@@ -113,89 +63,939 @@ function updateProgress(level) {
 
 
 /* =========================================================
-   4. NAVIGASI PROGRESS
+   2. DATA 4 INDIKATOR
    ========================================================= */
 
-const linkMateri =
-  document.querySelector('a[href="#materi"]');
+const indikatorMeanQuest = [
 
-const linkContoh =
-  document.querySelector('a[href="#contoh"]');
+  {
+    id: 1,
 
-const linkLatihan =
-  document.querySelector('a[href="#latihan"]');
+    nama:
+      "Mathematical Reasoning",
+
+    konteks:
+      "Memilih Wakil Lomba",
+
+    tujuan:
+      "Siswa menggunakan hubungan antar data untuk membandingkan pilihan dan memberikan alasan matematis.",
+
+    soal:
+      "Raka dan Dimas akan dipilih sebagai wakil lomba matematika. Nilai latihan Raka adalah 70, 80, 90, 80, dan 80. Nilai latihan Dimas adalah 75, 75, 80, 80, dan 90. Berdasarkan mean, siapa yang lebih layak dipilih?",
+
+    task:
+      "Tentukan informasi apa saja yang perlu digunakan untuk membandingkan Raka dan Dimas.",
+
+    planning:
+      "Bagaimana cara menggunakan mean untuk membandingkan kedua calon?",
+
+    solving:
+      "Hitung mean nilai Raka dan mean nilai Dimas.",
+
+    reflection:
+      "Apakah keputusanmu sesuai dengan hasil perhitungan mean? Jelaskan alasan matematisnya.",
+
+    bantuan:
+      [
+        "Coba tentukan terlebih dahulu data apa yang akan dibandingkan.",
+        "Untuk membandingkan kedua calon, kamu dapat menghitung mean masing-masing.",
+        "Setelah memperoleh kedua mean, bandingkan hasilnya.",
+        "Jangan hanya menyebutkan nama. Jelaskan alasan matematis berdasarkan hasil mean."
+      ]
+
+  },
 
 
-if (linkMateri) {
+  {
+    id: 2,
 
-  linkMateri.addEventListener("click", function() {
+    nama:
+      "Formulating Situations Mathematically",
 
-    updateProgress(1);
+    konteks:
+      "Target Tabungan",
 
-  });
+    tujuan:
+      "Siswa mengidentifikasi informasi yang relevan dan membentuk model matematika dari situasi sehari-hari.",
 
-}
+    soal:
+      "Sinta ingin mengetahui rata-rata uang yang dapat ia tabung selama lima hari. Uang yang ditabung adalah Rp10.000, Rp15.000, Rp20.000, Rp15.000, dan Rp20.000. Tentukan model matematika yang dapat digunakan untuk memperoleh rata-rata tabungan Sinta.",
+
+    task:
+      "Informasi apa saja yang diketahui dan apa yang ingin dicari?",
+
+    planning:
+      "Besaran apa yang perlu kamu tentukan sebelum menghitung rata-rata?",
+
+    solving:
+      "Bentuk hubungan matematika antara jumlah seluruh tabungan, banyak hari, dan rata-rata tabungan.",
+
+    reflection:
+      "Jelaskan arti hasil rata-rata tersebut dalam konteks tabungan Sinta.",
+
+    bantuan:
+      [
+        "Cari tahu dahulu apa yang diketahui dari masalah.",
+        "Perhatikan bahwa data menunjukkan jumlah tabungan selama beberapa hari.",
+        "Untuk membentuk model, hubungkan jumlah seluruh tabungan dengan banyak hari.",
+        "Gunakan hubungan Mean = Jumlah seluruh data ÷ Banyak data."
+      ]
+
+  },
 
 
-if (linkContoh) {
+  {
+    id: 3,
 
-  linkContoh.addEventListener("click", function() {
+    nama:
+      "Employing Mathematical Concepts, Facts, and Procedures",
 
-    updateProgress(2);
+    konteks:
+      "Nilai Dua Kelas",
 
-  });
+    tujuan:
+      "Siswa memilih dan menggunakan konsep, rumus, operasi, serta prosedur mean secara benar dan berurutan.",
 
-}
+    soal:
+      "Kelas A memperoleh nilai 70, 80, 80, 90, dan 80. Kelas B memperoleh nilai 75, 75, 85, 85, dan 80. Tentukan mean masing-masing kelas dan bandingkan hasilnya.",
+
+    task:
+      "Data apa saja yang harus dihitung untuk memperoleh mean kedua kelas?",
+
+    planning:
+      "Tuliskan urutan langkah yang akan kamu gunakan untuk menghitung mean.",
+
+    solving:
+      "Hitung mean Kelas A dan Kelas B menggunakan rumus mean.",
+
+    reflection:
+      "Setelah memperoleh hasil, kelas mana yang memiliki mean lebih tinggi? Jelaskan.",
+
+    bantuan:
+      [
+        "Mulailah dengan menjumlahkan seluruh nilai pada satu kelas.",
+        "Setelah itu tentukan banyak data.",
+        "Gunakan rumus Mean = Jumlah Data ÷ Banyak Data.",
+        "Lakukan prosedur yang sama untuk kelas kedua.",
+        "Bandingkan kedua hasil mean."
+      ]
+
+  },
 
 
-if (linkLatihan) {
+  {
+    id: 4,
 
-  linkLatihan.addEventListener("click", function() {
+    nama:
+      "Interpreting, Applying, and Evaluating Mathematical Outcomes",
 
-    updateProgress(3);
+    konteks:
+      "Uang Saku Mingguan",
 
-  });
+    tujuan:
+      "Siswa menginterpretasikan hasil mean, menerapkannya pada konteks, dan mengevaluasi kewajaran suatu kesimpulan.",
 
+    soal:
+      "Uang saku Andi selama lima hari adalah Rp10.000, Rp15.000, Rp20.000, Rp15.000, dan Rp20.000. Andi mengatakan bahwa rata-rata uang sakunya adalah Rp20.000 per hari. Apakah pernyataan Andi benar? Jelaskan.",
+
+    task:
+      "Apa yang perlu diperiksa untuk menentukan apakah pernyataan Andi benar?",
+
+    planning:
+      "Bagaimana cara mengetahui rata-rata uang saku Andi?",
+
+    solving:
+      "Hitung mean uang saku Andi.",
+
+    reflection:
+      "Bandingkan hasil perhitunganmu dengan pernyataan Andi. Apakah pernyataan tersebut masuk akal?",
+
+    bantuan:
+      [
+        "Jangan langsung menerima pernyataan Andi. Periksa datanya.",
+        "Jumlahkan seluruh uang saku selama lima hari.",
+        "Bagi jumlah tersebut dengan banyak hari.",
+        "Bandingkan hasil mean dengan Rp20.000.",
+        "Gunakan hasil perhitungan untuk menilai apakah pernyataan Andi benar."
+      ]
+
+  }
+
+];
+
+
+/* =========================================================
+   3. STYLE TAMBAHAN
+   Dibuat melalui JavaScript agar HTML lama tidak perlu
+   dirombak besar-besaran.
+   ========================================================= */
+
+function tambahkanStyleRMT() {
+
+  if (document.getElementById("meanquest-rmt-style")) {
+    return;
+  }
+
+  const style =
+    document.createElement("style");
+
+  style.id =
+    "meanquest-rmt-style";
+
+  style.textContent = `
+
+    .rmt-wrapper {
+      margin-top: 45px;
+    }
+
+    .rmt-intro {
+      background: linear-gradient(
+        135deg,
+        #f0f7ff,
+        #ffffff
+      );
+      border: 1px solid #dbeafe;
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .rmt-intro h2 {
+      margin-top: 0;
+    }
+
+    .rmt-intro p {
+      line-height: 1.8;
+    }
+
+    .indicator-card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 30px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    .indicator-badge {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #eaf2ff;
+      color: #244b78;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .indicator-card h3 {
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .indicator-context {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .rmt-stage {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border-left: 4px solid #94a3b8;
+    }
+
+    .rmt-stage h4 {
+      margin-top: 0;
+    }
+
+    .rmt-stage p {
+      line-height: 1.7;
+    }
+
+    .rmt-input {
+      width: 100%;
+      min-height: 80px;
+      box-sizing: border-box;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      resize: vertical;
+      font-family: inherit;
+      margin-top: 10px;
+    }
+
+    .rmt-button {
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .rmt-feedback {
+      margin-top: 12px;
+      padding: 13px;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+
+    .ai-box {
+      margin-top: 18px;
+      background: #f3f0ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .ai-box strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .rmt-progress {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 18px 0;
+    }
+
+    .rmt-progress-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .rmt-complete {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 22px;
+      border-radius: 18px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+      .indicator-card {
+        padding: 20px;
+      }
+
+      .rmt-stage {
+        padding: 16px;
+      }
+
+      .rmt-input {
+        min-height: 100px;
+      }
+    }
+
+  `;
+
+  document.head.appendChild(style);
 }
 
 
 /* =========================================================
-   5. UPDATE SKOR
+   4. FUNGSI MEMBUAT ELEMEN
    ========================================================= */
 
-function updateSkor() {
+function buatElemen(tag, className, text) {
 
-  skorElement.textContent =
-    soalBenar.size + " / 5";
+  const el =
+    document.createElement(tag);
+
+  if (className) {
+    el.className = className;
+  }
+
+  if (text !== undefined) {
+    el.textContent = text;
+  }
+
+  return el;
+}
 
 
-  if (soalBenar.size === 0) {
+/* =========================================================
+   5. AI MEDIATOR
+   ========================================================= */
 
-    pesanSkor.textContent =
-      "Yuk mulai mengerjakan!";
+function buatAIBox(indikator, tahap) {
+
+  const box =
+    buatElemen(
+      "div",
+      "ai-box"
+    );
+
+  const judul =
+    buatElemen(
+      "strong",
+      "",
+      "🤖 AI MeanQuest"
+    );
+
+  const isi =
+    buatElemen(
+      "p",
+      "",
+      indikator.bantuan[tahap]
+    );
+
+  box.appendChild(judul);
+  box.appendChild(isi);
+
+  return box;
+}
+
+
+/* =========================================================
+   6. MEMBUAT SATU INDIKATOR
+   ========================================================= */
+
+function buatIndikator(indikator) {
+
+  const card =
+    buatElemen(
+      "article",
+      "indicator-card"
+    );
+
+
+  /* HEADER */
+
+  const badge =
+    buatElemen(
+      "span",
+      "indicator-badge",
+      "INDIKATOR " + indikator.id
+    );
+
+  const title =
+    buatElemen(
+      "h3",
+      "",
+      indikator.nama
+    );
+
+  const konteks =
+    buatElemen(
+      "p",
+      "indicator-context",
+      "Konteks: " + indikator.konteks
+    );
+
+  const tujuan =
+    buatElemen(
+      "p",
+      "",
+      indikator.tujuan
+    );
+
+
+  card.appendChild(badge);
+  card.appendChild(title);
+  card.appendChild(konteks);
+  card.appendChild(tujuan);
+
+
+  /* PROGRESS */
+
+  const progress =
+    buatElemen(
+      "div",
+      "rmt-progress"
+    );
+
+  const progressFill =
+    buatElemen(
+      "div",
+      "rmt-progress-fill"
+    );
+
+  progressFill.style.width =
+    "25%";
+
+  progress.appendChild(progressFill);
+
+  card.appendChild(progress);
+
+
+  /* =====================================================
+     TAHAP 1 - TASK ANALYSIS
+     ===================================================== */
+
+  const tahap1 =
+    buatElemen(
+      "div",
+      "rmt-stage"
+    );
+
+  tahap1.appendChild(
+    buatElemen(
+      "h4",
+      "",
+      "① Task Analysis"
+    )
+  );
+
+  tahap1.appendChild(
+    buatElemen(
+      "p",
+      "",
+      indikator.soal
+    )
+  );
+
+  tahap1.appendChild(
+    buatElemen(
+      "p",
+      "",
+      indikator.task
+    )
+  );
+
+  const input1 =
+    document.createElement("textarea");
+
+  input1.className =
+    "rmt-input";
+
+  input1.placeholder =
+    "Tuliskan jawabanmu di sini...";
+
+  tahap1.appendChild(input1);
+
+  const tombol1 =
+    buatElemen(
+      "button",
+      "rmt-button",
+      "Periksa Pemahamanku"
+    );
+
+  tahap1.appendChild(tombol1);
+
+  card.appendChild(tahap1);
+
+
+  /* =====================================================
+     TAHAP 2 - PLANNING
+     ===================================================== */
+
+  const tahap2 =
+    buatElemen(
+      "div",
+      "rmt-stage"
+    );
+
+  tahap2.appendChild(
+    buatElemen(
+      "h4",
+      "",
+      "② Planning of Action"
+    )
+  );
+
+  tahap2.appendChild(
+    buatElemen(
+      "p",
+      "",
+      indikator.planning
+    )
+  );
+
+  const input2 =
+    document.createElement("textarea");
+
+  input2.className =
+    "rmt-input";
+
+  input2.placeholder =
+    "Tuliskan rencana langkahmu...";
+
+  tahap2.appendChild(input2);
+
+  const tombol2 =
+    buatElemen(
+      "button",
+      "rmt-button",
+      "Periksa Rencanaku"
+    );
+
+  tahap2.appendChild(tombol2);
+
+  card.appendChild(tahap2);
+
+
+  /* =====================================================
+     TAHAP 3 - SOLVING
+     ===================================================== */
+
+  const tahap3 =
+    buatElemen(
+      "div",
+      "rmt-stage"
+    );
+
+  tahap3.appendChild(
+    buatElemen(
+      "h4",
+      "",
+      "③ Solving"
+    )
+  );
+
+  tahap3.appendChild(
+    buatElemen(
+      "p",
+      "",
+      indikator.solving
+    )
+  );
+
+  const input3 =
+    document.createElement("textarea");
+
+  input3.className =
+    "rmt-input";
+
+  input3.placeholder =
+    "Tuliskan proses perhitunganmu...";
+
+  tahap3.appendChild(input3);
+
+  const tombol3 =
+    buatElemen(
+      "button",
+      "rmt-button",
+      "Periksa Penyelesaianku"
+    );
+
+  tahap3.appendChild(tombol3);
+
+  card.appendChild(tahap3);
+
+
+  /* =====================================================
+     TAHAP 4 - REFLECTION
+     ===================================================== */
+
+  const tahap4 =
+    buatElemen(
+      "div",
+      "rmt-stage"
+    );
+
+  tahap4.appendChild(
+    buatElemen(
+      "h4",
+      "",
+      "④ Reflection"
+    )
+  );
+
+  tahap4.appendChild(
+    buatElemen(
+      "p",
+      "",
+      indikator.reflection
+    )
+  );
+
+  const input4 =
+    document.createElement("textarea");
+
+  input4.className =
+    "rmt-input";
+
+  input4.placeholder =
+    "Tuliskan kesimpulan dan pemeriksaanmu...";
+
+  tahap4.appendChild(input4);
+
+  const tombol4 =
+    buatElemen(
+      "button",
+      "rmt-button",
+      "Refleksikan Jawabanku"
+    );
+
+  tahap4.appendChild(tombol4);
+
+  card.appendChild(tahap4);
+
+
+  /* =====================================================
+     FEEDBACK AREA
+     ===================================================== */
+
+  const feedback =
+    buatElemen(
+      "div",
+      "rmt-feedback"
+    );
+
+  feedback.style.display =
+    "none";
+
+  card.appendChild(feedback);
+
+
+  /* =====================================================
+     FUNGSI FEEDBACK
+     ===================================================== */
+
+  function tampilFeedback(tahap, input) {
+
+    if (input.value.trim() === "") {
+
+      feedback.style.display =
+        "block";
+
+      feedback.textContent =
+        "⚠️ Coba tuliskan jawabanmu terlebih dahulu.";
+
+      return;
+
+    }
+
+
+    feedback.style.display =
+      "block";
+
+    feedback.textContent =
+      "✅ Jawabanmu sudah dicatat. Sekarang lanjutkan dengan memeriksa kembali proses berpikirmu.";
+
+    progressFill.style.width =
+      tahap * 25 + "%";
+
+
+    /* AI muncul setelah siswa mencoba */
+
+    const ai =
+      buatAIBox(
+        indikator,
+        tahap - 1
+      );
+
+    feedback.innerHTML = "";
+
+    feedback.appendChild(
+      buatElemen(
+        "strong",
+        "",
+        "💭 Feedback"
+      )
+    );
+
+    feedback.appendChild(
+      buatElemen(
+        "p",
+        "",
+        "Kamu sudah mencoba tahap ini. Perhatikan kembali langkahmu sebelum melanjutkan."
+      )
+    );
+
+    feedback.appendChild(ai);
+
+
+    if (tahap === 4) {
+
+      feedback.appendChild(
+        buatElemen(
+          "p",
+          "",
+          "🎉 Kamu telah menyelesaikan seluruh tahapan RMT untuk indikator ini."
+        )
+      );
+
+    }
 
   }
 
-  else if (soalBenar.size < 3) {
 
-    pesanSkor.textContent =
-      "Terus berlatih, kamu pasti bisa! 💪";
+  tombol1.addEventListener(
+    "click",
+    function () {
+      tampilFeedback(1, input1);
+    }
+  );
 
+  tombol2.addEventListener(
+    "click",
+    function () {
+      tampilFeedback(2, input2);
+    }
+  );
+
+  tombol3.addEventListener(
+    "click",
+    function () {
+      tampilFeedback(3, input3);
+    }
+  );
+
+  tombol4.addEventListener(
+    "click",
+    function () {
+      tampilFeedback(4, input4);
+    }
+  );
+
+
+  return card;
+}
+
+
+/* =========================================================
+   7. MEMBUAT BAGIAN RMT
+   ========================================================= */
+
+function buatBagianRMT() {
+
+  if (
+    document.getElementById(
+      "rmt-meanquest"
+    )
+  ) {
+    return;
   }
 
-  else if (soalBenar.size < 5) {
 
-    pesanSkor.textContent =
-      "Bagus! Tinggal sedikit lagi! 🔥";
+  const section =
+    buatElemen(
+      "section",
+      "section rmt-wrapper"
+    );
+
+  section.id =
+    "rmt-meanquest";
+
+
+  /* HEADER */
+
+  const heading =
+    buatElemen(
+      "div",
+      "section-heading"
+    );
+
+  heading.innerHTML = `
+    <span class="label">RIGOROUS MATHEMATICAL THINKING</span>
+
+    <h2>MeanQuest Reasoning Challenge</h2>
+
+    <p>
+      Sekarang kamu tidak hanya menghitung mean.
+      Kamu akan menganalisis masalah, menyusun rencana,
+      menyelesaikan masalah, dan mengevaluasi hasil.
+    </p>
+  `;
+
+  section.appendChild(heading);
+
+
+  /* INTRO */
+
+  const intro =
+    buatElemen(
+      "div",
+      "rmt-intro"
+    );
+
+  intro.innerHTML = `
+    <h2>🧠 Belajar dengan RMT</h2>
+
+    <p>
+      Pada bagian ini, kamu akan menyelesaikan masalah
+      melalui empat tahapan berpikir:
+      <strong>Task Analysis</strong>,
+      <strong>Planning of Action</strong>,
+      <strong>Solving</strong>, dan
+      <strong>Reflection</strong>.
+    </p>
+
+    <p>
+      Jika mengalami kesulitan, AI MeanQuest tidak langsung
+      memberikan jawaban. AI akan memberikan pertanyaan
+      pengarah agar kamu dapat menemukan langkah penyelesaian
+      sendiri.
+    </p>
+  `;
+
+  section.appendChild(intro);
+
+
+  /* EMPAT INDIKATOR */
+
+  indikatorMeanQuest.forEach(
+    function (indikator) {
+
+      section.appendChild(
+        buatIndikator(indikator)
+      );
+
+    }
+  );
+
+
+  /* SELESAI */
+
+  const selesai =
+    buatElemen(
+      "div",
+      "rmt-complete"
+    );
+
+  selesai.innerHTML = `
+    <h3>🎉 MeanQuest Reasoning Challenge Selesai</h3>
+
+    <p>
+      Kamu telah melewati empat konteks masalah
+      yang melatih penalaran, pemodelan,
+      penggunaan prosedur matematika,
+      serta interpretasi dan evaluasi hasil.
+    </p>
+
+    <p>
+      Ingat: dalam matematika, mendapatkan jawaban
+      bukan satu-satunya tujuan. Yang penting adalah
+      memahami <strong>mengapa</strong> langkah tersebut
+      digunakan dan apakah hasilnya masuk akal.
+    </p>
+  `;
+
+  section.appendChild(selesai);
+
+
+  /* MASUKKAN SETELAH CHALLENGE LAMA */
+
+  const challenge =
+    document.querySelector(
+      ".challenge-section"
+    );
+
+  if (challenge) {
+
+    challenge.parentNode.insertBefore(
+      section,
+      challenge.nextSibling
+    );
 
   }
 
   else {
 
-    pesanSkor.textContent =
-      "🎉 Semua jawaban benar! Hebat!";
+    const latihan =
+      document.getElementById(
+        "latihan"
+      );
 
-    updateProgress(3);
+    if (latihan) {
+      latihan.appendChild(section);
+    }
 
   }
 
@@ -203,622 +1003,222 @@ function updateSkor() {
 
 
 /* =========================================================
-   6. CEK JAWABAN LATIHAN DASAR
+   8. NAVIGASI KE RMT
    ========================================================= */
 
-tombolJawaban.forEach(function(tombol) {
+function buatLinkRMT() {
 
-  tombol.addEventListener("click", function() {
+  const nav =
+    document.querySelector(".nav-links");
 
-    const target =
-      tombol.dataset.target;
+  if (!nav) {
+    return;
+  }
 
-    const jawabanBenar =
-      Number(tombol.dataset.benar);
+  if (
+    nav.querySelector(
+      'a[href="#rmt-meanquest"]'
+    )
+  ) {
+    return;
+  }
 
-    const tempatHasil =
-      document.getElementById(
-        tombol.dataset.hasil
-      );
+  const li =
+    document.createElement("li");
 
-    const input =
-      document.getElementById(target);
+  const a =
+    document.createElement("a");
+
+  a.href =
+    "#rmt-meanquest";
+
+  a.textContent =
+    "RMT Challenge";
+
+  li.appendChild(a);
+  nav.appendChild(li);
+
+}
 
 
-    /* =========================
-       CEK INPUT KOSONG
-       ========================= */
+/* =========================================================
+   9. JALANKAN PENGEMBANGAN
+   ========================================================= */
 
-    if (input.value.trim() === "") {
+document.addEventListener(
+  "DOMContentLoaded",
+  function () {
 
-      tempatHasil.textContent =
-        "⚠️ Silakan isi jawaban terlebih dahulu.";
+    updateProgress(1);
 
-      tempatHasil.style.color =
-        "#b45309";
+    console.log(
+      "MeanQuest berhasil dijalankan."
+    );
 
-      input.focus();
+  }
+);
+/* =========================================================
+   AI TUTOR MEANQUEST - BIMBINGAN BERTAHAP
+   ========================================================= */
 
-      return;
+function mulaiAITutor() {
+  const chatContent = document.getElementById("ai-chat-content");
+  const userInput = document.getElementById("ai-user-input");
+  const sendButton = document.getElementById("ai-send-button");
+
+  if (!chatContent || !userInput || !sendButton) return;
+
+  let tahapTutor = 0;
+
+  const tahapan = [
+    {
+      pertanyaan:
+        "Kita mulai dari tahap 1: Memahami Masalah. Perhatikan data nilai berikut: 70, 80, 75, 90, dan 85. Menurutmu, informasi apa yang diketahui dan apa yang perlu kita cari?",
+      kataKunci: ["nilai", "data", "rata-rata", "mean"],
+      petunjuk:
+        "Coba perhatikan lima angka yang diberikan. Apa yang ditunjukkan oleh angka-angka tersebut? Dan hasil apa yang ingin kita cari?"
+    },
+    {
+      pertanyaan:
+        "Bagus! Sekarang tahap 2: Menyusun Strategi. Rumus mean adalah jumlah seluruh data dibagi banyaknya data. Bagaimana cara kita menuliskan rumus tersebut untuk soal ini?",
+      kataKunci: ["jumlah", "dibagi", "5", "mean", "rata-rata"],
+      petunjuk:
+        "Ingat kembali rumus mean: jumlah seluruh nilai dibagi banyaknya nilai. Dalam soal ini ada berapa data?"
+    },
+    {
+      pertanyaan:
+        "Sekarang tahap 3: Menyelesaikan Masalah. Coba jumlahkan seluruh nilai berikut: 70 + 80 + 75 + 90 + 85. Berapa hasil penjumlahannya?",
+      jawaban: ["400"],
+      petunjuk:
+        "Coba jumlahkan secara bertahap: 70 + 80 terlebih dahulu, kemudian tambahkan 75, 90, dan 85."
+    },
+    {
+      pertanyaan:
+        "Hebat! Jumlah seluruh nilainya adalah 400. Sekarang bagi hasil tersebut dengan banyaknya data, yaitu 5. Berapa hasilnya?",
+      jawaban: ["80"],
+      petunjuk:
+        "Gunakan hasil penjumlahan 400, lalu hitung 400 ÷ 5. Coba kerjakan sekali lagi, ya!"
+    },
+    {
+      pertanyaan:
+        "Tahap 4: Refleksi. Kita sudah memperoleh mean sebesar 80. Menurutmu, apa arti nilai rata-rata 80 tersebut dalam kumpulan data tadi?",
+      kataKunci: ["rata-rata", "mean", "nilai", "80"],
+      petunjuk:
+        "Pikirkan makna rata-rata. Apa yang dapat kita simpulkan dari lima nilai tersebut jika nilai rata-ratanya 80?"
+    }
+  ];
+
+  function tambahPesan(teks, jenis) {
+    const pesan = document.createElement("div");
+    pesan.className =
+      jenis === "user" ? "user-message" : "ai-message";
+
+    if (jenis === "ai") {
+      const label = document.createElement("div");
+      label.className = "ai-message-label";
+      label.textContent = "AI Tutor";
+      pesan.appendChild(label);
     }
 
+    const isi = document.createElement("p");
+    isi.textContent = teks;
+    pesan.appendChild(isi);
 
-    /* =========================
-       AMBIL JAWABAN
-       ========================= */
+    chatContent.appendChild(pesan);
+    chatContent.scrollTop = chatContent.scrollHeight;
+  }
 
-    const jawabanPengguna =
-      Number(input.value);
+  function tampilkanTahap() {
+    tambahPesan(
+      tahapan[tahapTutor].pertanyaan,
+      "ai"
+    );
+  }
 
-
-    /* =========================
-       CEK APAKAH ANGKA
-       ========================= */
-
-    if (!Number.isFinite(jawabanPengguna)) {
-
-      tempatHasil.textContent =
-        "⚠️ Masukkan jawaban berupa angka.";
-
-      tempatHasil.style.color =
-        "#b45309";
-
-      return;
-    }
-
-
-    /* =========================
-       JAWABAN BENAR
-       ========================= */
+  function prosesJawaban(jawaban) {
+    const teks = jawaban.toLowerCase().trim();
+    const tahap = tahapan[tahapTutor];
 
     if (
-      jawabanPengguna === jawabanBenar
+      teks.includes("bantuan") ||
+      teks.includes("petunjuk") ||
+      teks.includes("tidak tahu") ||
+      teks.includes("gak tahu") ||
+      teks.includes("nggak tahu")
     ) {
-
-      soalBenar.add(target);
-
-      tempatHasil.textContent =
-        "✅ Benar! Hebat! Jawaban kamu tepat. " +
-        pembahasan[target];
-
-      tempatHasil.style.color =
-        "#15803d";
-
+      tambahPesan(tahap.petunjuk, "ai");
+      return;
     }
 
+    let benar = false;
 
-    /* =========================
-       JAWABAN SALAH
-       ========================= */
-
-    else {
-
-      soalBenar.delete(target);
-
-      tempatHasil.textContent =
-        "❌ Belum tepat. Yuk pelajari pembahasannya! " +
-        pembahasan[target];
-
-      tempatHasil.style.color =
-        "#dc2626";
-
+    if (tahap.jawaban) {
+      benar = tahap.jawaban.some(
+        nilai => teks.replace(/[.,\s]/g, "") === nilai
+      );
+    } else {
+      benar = tahap.kataKunci.some(
+        kata => teks.includes(kata)
+      );
     }
 
+    if (!benar) {
+      tambahPesan(
+        "Belum tepat, tetapi tidak apa-apa! 😊 " +
+        tahap.petunjuk +
+        " Coba pikirkan kembali, ya.",
+        "ai"
+      );
+      return;
+    }
 
-    updateSkor();
+    if (tahapTutor < tahapan.length - 1) {
+      tambahPesan(
+        "Bagus! Jawabanmu sudah sesuai dengan tahap ini. " +
+        "Sekarang kita lanjut ke tahap berikutnya.",
+        "ai"
+      );
 
+      tahapTutor++;
+      tampilkanTahap();
+    } else {
+      tambahPesan(
+        "Luar biasa! 🎉 Kamu sudah menyelesaikan empat tahap " +
+        "pembelajaran RMT. Dari soal ini, kita memahami masalah, " +
+        "menyusun strategi, melakukan perhitungan, dan merefleksikan " +
+        "hasil. Jadi, mean dari data 70, 80, 75, 90, dan 85 adalah 80. " +
+        "Terus berlatih, ya!",
+        "ai"
+      );
+
+      tahapTutor = 0;
+    }
+  }
+
+  function kirimPesan() {
+    const jawaban = userInput.value.trim();
+
+    if (!jawaban) return;
+
+    tambahPesan(jawaban, "user");
+    userInput.value = "";
+
+    prosesJawaban(jawaban);
+  }
+
+  sendButton.addEventListener("click", kirimPesan);
+
+  userInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      kirimPesan();
+    }
   });
 
-});
-
-
-/* =========================================================
-   7. TOMBOL ULANGI LATIHAN
-   ========================================================= */
-
-if (tombolUlangi) {
-
-  tombolUlangi.addEventListener(
-    "click",
-    function() {
-
-      soalBenar.clear();
-
-      updateSkor();
-
-
-      for (let i = 1; i <= 5; i++) {
-
-        const input =
-          document.getElementById(
-            "jawaban" + i
-          );
-
-        const hasil =
-          document.getElementById(
-            "hasil" + i
-          );
-
-
-        if (input) {
-
-          input.value = "";
-
-        }
-
-
-        if (hasil) {
-
-          hasil.textContent = "";
-
-        }
-
-      }
-
-
-      document
-        .getElementById("latihan")
-        .scrollIntoView({
-          behavior: "smooth"
-        });
-
-    }
-  );
-
+  tampilkanTahap();
 }
 
-
-/* =========================================================
-   8. INFORMASI PENTING
-   ========================================================= */
-
-const tombolInformasi =
-  document.getElementById(
-    "btn-informasi"
-  );
-
-const informasiPenting =
-  document.getElementById(
-    "informasi-penting"
-  );
-
-
-if (
-  tombolInformasi &&
-  informasiPenting
-) {
-
-  tombolInformasi.addEventListener(
-    "click",
-    function() {
-
-      informasiPenting.classList.toggle(
-        "hidden"
-      );
-
-
-      if (
-        informasiPenting.classList.contains(
-          "hidden"
-        )
-      ) {
-
-        tombolInformasi.textContent =
-          "🔎 Tampilkan Informasi Penting";
-
-      }
-
-      else {
-
-        tombolInformasi.textContent =
-          "🔎 Sembunyikan Informasi";
-
-      }
-
-    }
-  );
-
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", mulaiAITutor);
+} else {
+  mulaiAITutor();
 }
-
-
-/* =========================================================
-   9. HINT
-   ========================================================= */
-
-const tombolHint =
-  document.querySelectorAll(
-    ".btn-hint"
-  );
-
-
-tombolHint.forEach(function(tombol) {
-
-  tombol.addEventListener(
-    "click",
-    function() {
-
-      const idHint =
-        tombol.dataset.hint;
-
-      const hint =
-        document.getElementById(
-          idHint
-        );
-
-
-      if (!hint) {
-        return;
-      }
-
-
-      hint.classList.toggle(
-        "hidden"
-      );
-
-
-      if (
-        hint.classList.contains(
-          "hidden"
-        )
-      ) {
-
-        tombol.textContent =
-          idHint === "hint1"
-            ? "💡 Hint 1"
-            : "💡 Hint 2";
-
-      }
-
-      else {
-
-        tombol.textContent =
-          idHint === "hint1"
-            ? "💡 Sembunyikan Hint 1"
-            : "💡 Sembunyikan Hint 2";
-
-      }
-
-    }
-  );
-
-});
-
-
-/* =========================================================
-   10. TANTANGAN - LANGKAH 1
-   JUMLAH SELURUH DATA
-   ========================================================= */
-
-const cekJumlah =
-  document.getElementById(
-    "cek-jumlah"
-  );
-
-const inputJumlah =
-  document.getElementById(
-    "jumlah-data"
-  );
-
-const hasilJumlah =
-  document.getElementById(
-    "hasil-jumlah"
-  );
-
-
-if (
-  cekJumlah &&
-  inputJumlah &&
-  hasilJumlah
-) {
-
-  cekJumlah.addEventListener(
-    "click",
-    function() {
-
-      if (
-        inputJumlah.value.trim() === ""
-      ) {
-
-        hasilJumlah.textContent =
-          "⚠️ Masukkan jawaban terlebih dahulu.";
-
-        hasilJumlah.style.color =
-          "#b45309";
-
-        return;
-      }
-
-
-      const jawaban =
-        Number(inputJumlah.value);
-
-
-      if (jawaban === 15) {
-
-        hasilJumlah.textContent =
-          "✅ Benar! 2 + 3 + 4 + 3 + 3 = 15.";
-
-        hasilJumlah.style.color =
-          "#15803d";
-
-      }
-
-      else {
-
-        hasilJumlah.textContent =
-          "❌ Belum tepat. Coba jumlahkan semua angka pada soal.";
-
-        hasilJumlah.style.color =
-          "#dc2626";
-
-      }
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   11. TANTANGAN - LANGKAH 2
-   BANYAK DATA
-   ========================================================= */
-
-const cekBanyakData =
-  document.getElementById(
-    "cek-banyak-data"
-  );
-
-const inputBanyakData =
-  document.getElementById(
-    "banyak-data"
-  );
-
-const hasilBanyakData =
-  document.getElementById(
-    "hasil-banyak-data"
-  );
-
-
-if (
-  cekBanyakData &&
-  inputBanyakData &&
-  hasilBanyakData
-) {
-
-  cekBanyakData.addEventListener(
-    "click",
-    function() {
-
-      if (
-        inputBanyakData.value.trim() === ""
-      ) {
-
-        hasilBanyakData.textContent =
-          "⚠️ Masukkan jawaban terlebih dahulu.";
-
-        hasilBanyakData.style.color =
-          "#b45309";
-
-        return;
-      }
-
-
-      const jawaban =
-        Number(inputBanyakData.value);
-
-
-      if (jawaban === 5) {
-
-        hasilBanyakData.textContent =
-          "✅ Benar! Ada 5 data, yaitu 2, 3, 4, 3, dan 3.";
-
-        hasilBanyakData.style.color =
-          "#15803d";
-
-      }
-
-      else {
-
-        hasilBanyakData.textContent =
-          "❌ Belum tepat. Hitung berapa angka yang ada pada data.";
-
-        hasilBanyakData.style.color =
-          "#dc2626";
-
-      }
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   12. TANTANGAN - LANGKAH 3
-   HITUNG MEAN
-   ========================================================= */
-
-const cekMean =
-  document.getElementById(
-    "cek-mean"
-  );
-
-const inputMean =
-  document.getElementById(
-    "hasil-mean"
-  );
-
-const hasilMeanPesan =
-  document.getElementById(
-    "hasil-mean-pesan"
-  );
-
-const challengeSelesai =
-  document.getElementById(
-    "challenge-selesai"
-  );
-
-
-if (
-  cekMean &&
-  inputMean &&
-  hasilMeanPesan
-) {
-
-  cekMean.addEventListener(
-    "click",
-    function() {
-
-      if (
-        inputMean.value.trim() === ""
-      ) {
-
-        hasilMeanPesan.textContent =
-          "⚠️ Masukkan hasil mean terlebih dahulu.";
-
-        hasilMeanPesan.style.color =
-          "#b45309";
-
-        return;
-      }
-
-
-      const jawaban =
-        Number(inputMean.value);
-
-
-      if (jawaban === 3) {
-
-        hasilMeanPesan.textContent =
-          "✅ Benar! Mean = 15 ÷ 5 = 3.";
-
-        hasilMeanPesan.style.color =
-          "#15803d";
-
-
-        /* =========================
-           TANTANGAN SELESAI
-           ========================= */
-
-        if (challengeSelesai) {
-
-          challengeSelesai.classList.remove(
-            "hidden"
-          );
-
-        }
-
-
-        /* =========================
-           PROGRESS 100%
-           ========================= */
-
-        updateProgress(4);
-
-
-        /*
-          Setelah berhasil,
-          halaman diarahkan sedikit
-          ke bagian hasil.
-        */
-
-        if (challengeSelesai) {
-
-          setTimeout(function() {
-
-            challengeSelesai.scrollIntoView({
-              behavior: "smooth",
-              block: "center"
-            });
-
-          }, 300);
-
-        }
-
-      }
-
-      else {
-
-        hasilMeanPesan.textContent =
-          "❌ Belum tepat. Gunakan rumus Mean = Jumlah Data ÷ Banyak Data.";
-
-        hasilMeanPesan.style.color =
-          "#dc2626";
-
-      }
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   13. REFLEKSI
-   ========================================================= */
-
-const tombolRefleksi =
-  document.querySelectorAll(
-    ".reflection-btn"
-  );
-
-const hasilRefleksi =
-  document.getElementById(
-    "hasil-refleksi"
-  );
-
-
-tombolRefleksi.forEach(function(tombol) {
-
-  tombol.addEventListener(
-    "click",
-    function() {
-
-      const pilihan =
-        tombol.dataset.choice;
-
-
-      if (pilihan === "ya") {
-
-        hasilRefleksi.textContent =
-          "✅ Tepat! Hasil 3 buku per hari masuk akal karena nilai rata-rata berada di antara data terkecil (2) dan data terbesar (4).";
-
-        hasilRefleksi.style.color =
-          "#15803d";
-
-      }
-
-      else {
-
-        hasilRefleksi.textContent =
-          "💡 Coba perhatikan kembali datanya. Mean = 3 masih berada di antara 2 dan 4, sehingga hasil tersebut masuk akal.";
-
-        hasilRefleksi.style.color =
-          "#b45309";
-
-      }
-
-    }
-  );
-
-});
-
-
-/* =========================================================
-   14. PROGRESS AWAL
-   ========================================================= */
-
-updateProgress(1);
-
-
-/* =========================================================
-   15. SELESAI
-   ========================================================= */
-
-console.log(
-  "MeanQuest berhasil dijalankan."
-);
-updateProgress(1);
-
-console.log("MeanQuest siap digunakan.");
